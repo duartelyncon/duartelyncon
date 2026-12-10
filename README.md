@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/header.svg" alt="Lyncon Duarte: Python, JavaScript, HTML, CSS, PHP e SQL" width="100%">
+<img src="./assets/header.svg?v=2" alt="Lyncon Duarte: Python, JavaScript, HTML, CSS, PHP e SQL" width="100%">
 
 <img src="./assets/terminal.svg" alt="Especialista de SEO na GOAT Digital, formado em Sistemas de Informação" width="100%">
 
