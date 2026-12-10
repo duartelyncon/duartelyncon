@@ -58,7 +58,7 @@ def fetch():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         return None
-    q = """query($u:String!){user(login:$u){avatarUrl(size:200) followers{totalCount}
+    q = """query($u:String!){user(login:$u){followers{totalCount}
       repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{name stargazerCount
         languages(first:10){edges{size node{name}}}}}
       contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}"""
@@ -69,20 +69,14 @@ def fetch():
     if res.get("errors"):
         sys.exit(f"Erro da API do GitHub: {res['errors']}")
     data = res["data"]["user"]
-    with urllib.request.urlopen(data["avatarUrl"], timeout=30) as r:
-        data["avatar"] = r.read()
     return data
 
 def header(d):
     s = box(24, 24, 852, 192, 16, "#0f101399")
-    av = d.get("avatar") if d else None
     s += f'<circle cx="104" cy="96" r="52" fill="{CARD}" stroke="{RED}" stroke-width="2"/>'
-    if av:
-        mime = "image/png" if av[:4] == b"\x89PNG" else "image/jpeg"
-        s += (f'<clipPath id="a"><circle cx="104" cy="96" r="49"/></clipPath><image x="55" y="47" width="98" height="98" clip-path="url(#a)" '
-              f'href="data:{mime};base64,{base64.b64encode(av).decode()}"/>')
-    else:
-        s += t(104, 106, ">_", 30, RED, "pulse", anchor="middle", weight=700)
+    face = base64.b64encode((OUT / "retrato.png").read_bytes()).decode()
+    s += (f'<clipPath id="a"><circle cx="104" cy="96" r="49"/></clipPath><image x="55" y="47" width="98" height="98" '
+          f'clip-path="url(#a)" href="data:image/png;base64,{face}"/>')
     s += t(184, 62, "@" + USER, 14, RED, weight=700)
     s += pixel("LYNCON DUARTE", 187, 77, 5, WINE) + pixel("LYNCON DUARTE", 184, 74, 5, TXT)
     s += t(184, 138, "Every click leaves a trace. I read them.", 15, MUTED, "in", .3)
