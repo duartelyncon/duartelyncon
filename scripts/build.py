@@ -180,7 +180,7 @@ def build(d):
     OUT.mkdir(exist_ok=True)
     header(d); terminal(d); languages(d); contributions(d)
     project("rastro", "rastro", ["Auditor de dataLayer: simula a compra até", "o PIX e captura GA4, Meta, Ads e TikTok."], ["python", "playwright", "gtm"], "★ público no GitHub")
-    project("dashboard", "dashboard", ["Painel multi-cliente com GA4 e Search", "Console, rotina diária e alertas."], ["fastapi", "ga4", "gsc"], "◌ em breve por aqui")
+    project("data-pulse", "data-pulse", ["Painel multi-cliente com GA4 e Search", "Console, rotina diária e alertas."], ["fastapi", "ga4", "gsc"], "★ público no GitHub")
 
 if __name__ == "__main__":
     build(fetch())

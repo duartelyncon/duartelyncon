@@ -5,7 +5,7 @@
 <img src="./assets/terminal.svg" alt="Especialista de SEO na GOAT Digital, formado em Sistemas de Informação" width="100%">
 
 <a href="https://github.com/duartelyncon/rastro"><img src="./assets/rastro.svg" alt="rastro: auditor de dataLayer" width="49%"></a>
-<img src="./assets/dashboard.svg" alt="Dashboard multi-cliente, em breve" width="49%">
+<a href="https://github.com/duartelyncon/data-pulse"><img src="./assets/data-pulse.svg" alt="data-pulse: painel de SEO com GA4 e Search Console" width="49%"></a>
 
 <img src="./assets/languages.svg" alt="Linguagens mais usadas" width="100%">
 
